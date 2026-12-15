@@ -41,19 +41,19 @@ progress = min(100.0, max(0.0, days / 280 * 100))
 
 pink = (255, 105, 195, 255)
 white = (255, 248, 255, 255)
-muted = (255, 165, 218, 255)
+muted = (255, 125, 205, 255)
 
 center("حمل سعيد", 95, font(42, True), pink)
 center(f"{weeks} أسبوع و {rem} أيام", 235, font(76, True), white)
 center("عمر الحمل التقريبي", 315, font(34, True), muted)
 
 # Two clear information cards
-draw.rounded_rectangle((705, 390, 1120, 565), radius=32, fill=(255,255,255,25), outline=(255,190,230,170), width=2)
-draw.rounded_rectangle((1140, 390, 1475, 565), radius=32, fill=(255,255,255,25), outline=(255,190,230,170), width=2)
+draw.rounded_rectangle((705, 390, 1120, 565), radius=32, fill=(24, 16, 38, 245), outline=(255,105,195,255), width=4)
+draw.rounded_rectangle((1140, 390, 1475, 565), radius=32, fill=(24, 16, 38, 245), outline=(255,105,195,255), width=4)
 center(f"{remaining} يوم", 465, font(54, True), white, x=910)
-center("المتبقي تقريبياً", 525, font(30, True), muted, x=910)
+center("المتبقي تقريبياً", 525, font(34, True), white, x=910)
 center("24 أفريل 2027", 465, font(42, True), white, x=1305)
-center("موعد الولادة المتوقع", 525, font(28, True), muted, x=1305)
+center("موعد الولادة المتوقع", 525, font(30, True), white, x=1305)
 
 # Progress bar
 draw.rounded_rectangle((720, 635, 1465, 690), radius=28, fill=(65, 48, 75, 255), outline=(220,180,220,200), width=2)
@@ -61,7 +61,7 @@ fill_w = int(735 * progress / 100)
 if fill_w:
     draw.rounded_rectangle((730, 645, 730 + fill_w, 680), radius=18, fill=pink)
 center(f"{progress:.1f}%", 735, font(40, True), white, x=1365)
-center("نسبة تقدم الحمل التقريبية", 795, font(32, True), muted)
+center("نسبة تقدم الحمل التقريبية", 795, font(34, True), white)
 center(TODAY.strftime("%d-%m-%Y"), 55, font(25, True), white, x=1390)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
