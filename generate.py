@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 
 ROOT = Path(__file__).parent
-SOURCE = ROOT / "source.jpg"
+SOURCE = ROOT / "file_000000002a1c81f6a974c54d5940ac4c.png"
 OUT = ROOT / "output" / "pregnancy.png"
 
 LMP = date(2026, 7, 18)
@@ -12,7 +12,7 @@ EDD = date(2027, 4, 24)
 TODAY = date.today()
 
 if not SOURCE.exists():
-    raise SystemExit("Missing source.jpg. Upload the original wallpaper to the repository root.")
+    raise SystemExit("Missing original PNG wallpaper in the repository root.")
 
 im = Image.open(SOURCE).convert("RGB").resize((1536, 864), Image.Resampling.LANCZOS)
 # Keep the original photograph on the left; refresh the information area on the right.
