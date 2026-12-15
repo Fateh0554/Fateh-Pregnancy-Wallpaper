@@ -2,6 +2,7 @@ from datetime import date
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import os
+import subprocess
 
 ROOT = Path(__file__).parent
 SOURCE = ROOT / "pregnancy-wallpaper-fixed.png"
@@ -23,10 +24,20 @@ pd.rectangle((0, 0, 1536, 390),
 im = Image.alpha_composite(im.convert("RGBA"), panel)
 draw = ImageDraw.Draw(im)
 
-font_path = "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf"
-bold_path = "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf"
-if not Path(font_path).exists():
-    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+# Use the decorative Amiri Arabic calligraphy font.
+def find_font(pattern):
+    try:
+        return subprocess.check_output(
+            ["fc-match", "-f", "%{file}", pattern], text=True
+        ).strip()
+    except Exception:
+        return ""
+
+font_path = find_font("Amiri")
+bold_path = find_font("Amiri:style=Bold")
+if not font_path or not Path(font_path).exists():
+    font_path = "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf"
+if not bold_path or not Path(bold_path).exists():
     bold_path = font_path
 
 def font(size, bold=False):
