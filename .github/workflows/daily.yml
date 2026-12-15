@@ -1,0 +1,32 @@
+name: Generate daily pregnancy wallpaper
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Arabic font and Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --upgrade pip pillow
+      - name: Generate wallpaper
+        run: python generate.py
+      - name: Publish generated image
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/pregnancy.png
+          git commit -m "Update daily pregnancy wallpaper" || echo "No changes"
+          git push
