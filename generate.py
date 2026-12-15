@@ -18,9 +18,8 @@ im = Image.open(SOURCE).convert("RGB").resize((1536, 864), Image.Resampling.LANC
 # Cover the old baked-in lettering with one clean, opaque pastel panel at the top.
 panel = Image.new("RGBA", im.size, (0, 0, 0, 0))
 pd = ImageDraw.Draw(panel)
-pd.rounded_rectangle((90, 18, 1446, 335), radius=42,
-                     fill=(255, 242, 247, 248),
-                     outline=(222, 132, 170, 255), width=4)
+pd.rectangle((0, 0, 1536, 390),
+             fill=(255, 242, 247, 255))
 im = Image.alpha_composite(im.convert("RGBA"), panel)
 draw = ImageDraw.Draw(im)
 
