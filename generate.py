@@ -19,26 +19,16 @@ im = Image.open(SOURCE).convert("RGB").resize((1536, 864), Image.Resampling.LANC
 # Cover the old baked-in lettering with one clean, opaque pastel panel at the top.
 panel = Image.new("RGBA", im.size, (0, 0, 0, 0))
 pd = ImageDraw.Draw(panel)
-pd.rectangle((0, 0, 1536, 390),
+pd.rectangle((0, 0, 1536, 470),
              fill=(255, 242, 247, 255))
 im = Image.alpha_composite(im.convert("RGBA"), panel)
 draw = ImageDraw.Draw(im)
 
-# Use the decorative Amiri Arabic calligraphy font.
-def find_font(pattern):
-    try:
-        return subprocess.check_output(
-            ["fc-match", "-f", "%{file}", pattern], text=True
-        ).strip()
-    except Exception:
-        return ""
-
-font_path = find_font("Amiri")
-bold_path = find_font("Amiri:style=Bold")
-if not font_path or not Path(font_path).exists():
-    font_path = "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf"
-if not bold_path or not Path(bold_path).exists():
-    bold_path = font_path
+# Use the Noto Kufi Arabic font downloaded by the workflow.
+font_path = ROOT / "fonts" / "NotoKufiArabic.ttf"
+if not font_path.exists():
+    raise SystemExit("Missing Noto Kufi Arabic font.")
+bold_path = font_path
 
 def font(size, bold=False):
     return ImageFont.truetype(bold_path if bold else font_path, size,
@@ -56,13 +46,12 @@ progress = min(100.0, max(0.0, elapsed / 280 * 100))
 dark = (91, 42, 66, 255)
 pink = (194, 67, 119, 255)
 
-center("رحلة الحمل", (768, 72), font(42, True), pink)
-center(f"{weeks} أسبوع و {rem} أيام", (768, 160), font(68, True), dark)
-center("عمر الحمل التقريبي", (768, 220), font(30, True), pink)
-
-# Keep the information in the upper area, side by side with generous spacing.
-center(f"باقي {remaining} يوم", (470, 286), font(34, True), dark)
-center("موعد الولادة: 24 أفريل 2027", (1080, 286), font(32, True), dark)
+# One centered line per item, with generous vertical spacing.
+center("رحلة الحمل", (768, 68), font(40, True), pink)
+center(f"{weeks} أسبوع و {rem} أيام", (768, 165), font(58, True), dark)
+center("عمر الحمل التقريبي", (768, 238), font(27, True), pink)
+center(f"باقي {remaining} يوم", (768, 330), font(36, True), dark)
+center("موعد الولادة: 24 أفريل 2027", (768, 415), font(31, True), dark)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 im.convert("RGB").save(OUT, "PNG", optimize=True)
