@@ -44,11 +44,11 @@ def center(text, y, size, color):
     draw.text((center_x, y), text, font=font(size), fill=color, anchor="mm",
               direction="rtl", language="ar", stroke_width=0)
 
-center("رحلة الحمل", 105, 34, accent)
-center(f"{weeks} أسبوع و {rem} أيام", 174, 40, ink)
-center("عمر الحمل التقريبي", 231, 23, accent)
-center(f"باقي {remaining} يوم", 289, 31, ink)
-center("موعد الولادة: 24 أفريل 2027", 345, 24, ink)
+center("رحلة الحمل", 88, 29, accent)
+center(f"{weeks} أسبوع و {rem} أيام", 143, 33, ink)
+center("عمر الحمل التقريبي", 193, 20, accent)
+center(f"باقي {remaining} يوم", 244, 27, ink)
+center("موعد الولادة: 24 أفريل 2027", 294, 21, ink)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 im.convert("RGB").save(OUT, "PNG", optimize=True)
