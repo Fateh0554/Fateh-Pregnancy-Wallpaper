@@ -34,21 +34,22 @@ elapsed = max(0, (TODAY - LMP).days)
 weeks, rem = divmod(elapsed, 7)
 remaining = max(0, (EDD - TODAY).days)
 
-# Text only: use the empty ornamental frame already present in the uploaded image.
+# Text only: keep all information inside the existing ornamental frame.
 # No new frame, card, background panel, or decorative border is drawn.
 ink = (35, 73, 112, 255)
 accent = (116, 82, 35, 255)
-center_x = 918
 
-def center(text, y, size, color):
-    draw.text((center_x, y), text, font=font(size), fill=color, anchor="mm",
+def place(text, x, y, size, color):
+    draw.text((x, y), text, font=font(size), fill=color, anchor="mm",
               direction="rtl", language="ar", stroke_width=0)
 
-center("رحلة الحمل", 88, 29, accent)
-center(f"{weeks} أسبوع و {rem} أيام", 143, 33, ink)
-center("عمر الحمل التقريبي", 193, 20, accent)
-center(f"باقي {remaining} يوم", 244, 27, ink)
-center("موعد الولادة: 24 أفريل 2027", 294, 21, ink)
+# Pregnancy age is the main information, displayed directly without a heading.
+place(f"{weeks} أسبوع و {rem} أيام", 925, 150, 34, ink)
+
+# Remaining days and due date form a compact column on the left.
+place(f"باقي {remaining} يوم", 665, 145, 27, accent)
+place("موعد الولادة", 665, 195, 21, ink)
+place("24 أفريل 2027", 665, 230, 22, ink)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 im.convert("RGB").save(OUT, "PNG", optimize=True)
